@@ -6,7 +6,7 @@
 import { GoogleGenAI } from '@google/genai';
 
 // Use fake API key if real one is not configured
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || 'FAKE_API_KEY_FOR_DEVELOPMENT';
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || 'GEMINI_API_KEY_FOR_DEVELOPMENT';
 
 const genAI = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
@@ -26,7 +26,7 @@ export const generateAIResponse = async (prompt: string): Promise<string> => {
 };
 
 export const isAIAvailable = (): boolean => {
-  return !!GEMINI_API_KEY && GEMINI_API_KEY !== 'FAKE_API_KEY_FOR_DEVELOPMENT';
+  return !!GEMINI_API_KEY && GEMINI_API_KEY !== 'GEMINI_API_KEY_FOR_DEVELOPMENT';
 };
 
 export default {
